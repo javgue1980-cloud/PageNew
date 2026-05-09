@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligencia de Negocios y ML Agents | B2B Solutions</title>
+    <meta name="description" content="Servicios de inteligencia de negocios, analítica avanzada, automatización con IA y agentes de machine learning para instituciones financieras y comerciales.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C8102E',
+                        'primary-dark': '#9B0F24',
+                        dark: '#0A0A0A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- 3D & Effects -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.94/build/spline-viewer.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- 1. Header Fijo -->
+    <header class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold group-hover:bg-primary-dark transition-colors">
+                    <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-white">Data<span class="text-primary">Intel</span></span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#inicio" class="hover:text-primary transition-colors">Inicio</a>
+                <a href="#servicios" class="hover:text-primary transition-colors">Servicios</a>
+                <a href="#soluciones" class="hover:text-primary transition-colors">Soluciones</a>
+                <a href="#metodologia" class="hover:text-primary transition-colors">Metodología</a>
+            </nav>
+            
+            <div class="hidden md:block">
+                <a href="#contacto" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-colors shadow-[0_0_15px_rgba(200,16,46,0.3)] hover:shadow-[0_0_20px_rgba(200,16,46,0.6)]">
+                    Solicitar diagnóstico
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full glass border-t border-gray-800 p-4 flex flex-col gap-4">
+            <a href="#inicio" class="block p-2 hover:text-primary">Inicio</a>
+            <a href="#servicios" class="block p-2 hover:text-primary">Servicios</a>
+            <a href="#soluciones" class="block p-2 hover:text-primary">Soluciones</a>
+            <a href="#metodologia" class="block p-2 hover:text-primary">Metodología</a>
+            <a href="#contacto" class="block p-2 text-center bg-primary text-white rounded-md mt-2">Solicitar diagnóstico</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="inicio" class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+            <!-- Red Neuronal Interactiva (tsParticles) -->
+            <div id="tsparticles" class="absolute inset-0 z-0 opacity-60"></div>
+            
+            <div class="hero-glow pointer-events-none"></div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="max-w-2xl reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-primary/30 text-primary text-xs font-semibold mb-6 uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            B2B Data Solutions
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6 text-white">
+                            Decisiones <span class="text-gradient-primary">inteligentes</span> para el sector financiero
+                        </h1>
+                        <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+                            Convertimos datos dispersos en tableros ejecutivos, modelos predictivos y agentes inteligentes que potencian la rentabilidad y reducen el riesgo.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contacto" class="bg-primary hover:bg-primary-dark text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(200,16,46,0.4)] hover:shadow-[0_0_30px_rgba(200,16,46,0.6)] hover:-translate-y-1">
+                                Agendar una demo
+                            </a>
+                            <a href="#soluciones" class="glass hover:bg-white/5 text-white px-8 py-3.5 rounded-full font-semibold transition-all border border-gray-700 hover:border-gray-500 hover:-translate-y-1">
+                                Ver soluciones
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Elements / Floating Cards -->
+                    <div class="relative h-[500px] hidden lg:block perspective-1000">
+                        <!-- Card 1 -->
+                        <div class="absolute top-10 right-10 glass p-5 rounded-2xl w-64 animate-float border-primary/20 shadow-2xl">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wider">Riesgo de Cartera</p>
+                                    <h3 class="text-xl font-bold text-white mt-1">-14.2%</h3>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                                    <i data-lucide="trending-down" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="micro-chart">
+                                <div class="micro-bar h-3"></div>
+                                <div class="micro-bar h-5"></div>
+                                <div class="micro-bar h-8"></div>
+                                <div class="micro-bar h-6"></div>
+                                <div class="micro-bar h-10 primary"></div>
+                                <div class="micro-bar h-4"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="absolute bottom-20 left-0 glass p-5 rounded-2xl w-72 animate-float-delayed border-gray-800 shadow-2xl z-10 bg-[#0f0f0f]/90">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Agente Predictivo</p>
+                                    <p class="text-xs text-gray-400">Alerta temprana generada</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-300 border-l-2 border-primary pl-3 ml-5 py-1">
+                                "Socio #4029 presenta patrón anómalo de pago. Probabilidad de mora: 87%."
+                            </p>
+                        </div>
+                        
+                        <!-- Background decoration & 3D Spline Viewer -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-primary/10 rounded-full animate-[spin_20s_linear_infinite] z-0 pointer-events-none"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-primary/20 rounded-full animate-[spin_15s_linear_infinite_reverse] z-0 pointer-events-none"></div>
+                        
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[600px] h-[600px] pointer-events-auto">
+                            <!-- Premium Tech Data 3D Model -->
+                            <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode" loading-anim-type="spinner-small-light"></spline-viewer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Story-Scroll Section -->
+        <section class="py-24 relative border-t border-white/5 bg-gradient-to-b from-dark to-[#0f0f0f]">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Evolución hacia la <span class="text-primary">Automatización</span></h2>
+                    <p class="text-gray-400">Nuestro proceso transforma la complejidad de sus datos en acciones claras y automatizadas.</p>
+                </div>
+
+                <div class="story-container max-w-4xl mx-auto relative pb-10">
+                    <div class="story-progress-bar">
+                        <div id="story-progress-fill" class="story-progress-fill h-0"></div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="space-y-32">
+                        <!-- Step 1 -->
+                        <div class="story-step relative flex flex-col md:flex-row items-center gap-8 md:gap-16">
+                            <div class="story-dot"></div>
+                            <div class="w-full md:w-1/2 md:text-right pl-12 md:pl-0">
+                                <span class="text-primary font-bold text-lg mb-2 block">01. Diagnóstico</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">Auditoría de Datos</h3>
+                                <p class="text-gray-400">Evaluamos el estado actual de su ecosistema de datos, identificando silos, inconsistencias y oportunidades de mejora para sentar bases sólidas.</p>
+                            </div>
+                            <div class="w-full md:w-1/2 pl-12 md:pl-0">
+                                <div class="glass p-6 rounded-xl border-gray-800">
+                                    <div class="flex gap-2 mb-4">
+                                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="h-2 bg-gray-800 rounded w-full"></div>
+                                        <div class="h-2 bg-gray-800 rounded w-5/6"></div>
+                                        <div class="h-2 bg-gray-800 rounded w-4/6"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="story-step relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16">
+                            <div class="story-dot"></div>
+                            <div class="w-full md:w-1/2 pl-12 md:pl-0">
+                                <span class="text-primary font-bold text-lg mb-2 block">02. Integración</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">Centralización</h3>
+                                <p class="text-gray-400">Conectamos sus core bancarios, CRMs y sistemas legados en un Data Warehouse único y seguro, en tiempo real o batch.</p>
+                            </div>
+                            <div class="w-full md:w-1/2 md:text-right pl-12 md:pl-0">
+                                <div class="glass p-6 rounded-xl border-gray-800 flex justify-center items-center gap-4">
+                                    <i data-lucide="database" class="text-gray-500 w-8 h-8"></i>
+                                    <div class="w-8 border-t border-dashed border-primary"></div>
+                                    <i data-lucide="server" class="text-primary w-10 h-10"></i>
+                                    <div class="w-8 border-t border-dashed border-primary"></div>
+                                    <i data-lucide="cloud" class="text-gray-500 w-8 h-8"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="story-step relative flex flex-col md:flex-row items-center gap-8 md:gap-16">
+                            <div class="story-dot"></div>
+                            <div class="w-full md:w-1/2 md:text-right pl-12 md:pl-0">
+                                <span class="text-primary font-bold text-lg mb-2 block">03. Visualización</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">Dashboards Ejecutivos</h3>
+                                <p class="text-gray-400">Desarrollamos tableros interactivos que muestran los KPIs críticos de su institución de un vistazo, eliminando la reportería manual.</p>
+                            </div>
+                            <div class="w-full md:w-1/2 pl-12 md:pl-0">
+                                <div class="glass p-6 rounded-xl border-gray-800 h-32 flex items-end gap-2">
+                                    <div class="w-full bg-gray-800 rounded-t h-[40%]"></div>
+                                    <div class="w-full bg-gray-800 rounded-t h-[70%]"></div>
+                                    <div class="w-full bg-primary/80 rounded-t h-[100%] shadow-[0_0_10px_rgba(200,16,46,0.5)]"></div>
+                                    <div class="w-full bg-gray-800 rounded-t h-[60%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="story-step relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16">
+                            <div class="story-dot"></div>
+                            <div class="w-full md:w-1/2 pl-12 md:pl-0">
+                                <span class="text-primary font-bold text-lg mb-2 block">04. Machine Learning</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">Modelos Predictivos</h3>
+                                <p class="text-gray-400">Entrenamos algoritmos específicos para predecir morosidad, fuga de clientes o demanda de crédito con alta precisión.</p>
+                            </div>
+                            <div class="w-full md:w-1/2 md:text-right pl-12 md:pl-0">
+                                <div class="glass p-6 rounded-xl border-gray-800 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-primary/5 animate-pulse"></div>
+                                    <div class="flex items-center justify-between text-sm mb-2 relative z-10">
+                                        <span class="text-gray-400">Precisión del modelo</span>
+                                        <span class="text-primary font-bold">94.2%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-900 rounded-full h-2 relative z-10">
+                                        <div class="bg-primary h-2 rounded-full w-[94%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="story-step relative flex flex-col md:flex-row items-center gap-8 md:gap-16">
+                            <div class="story-dot"></div>
+                            <div class="w-full md:w-1/2 md:text-right pl-12 md:pl-0">
+                                <span class="text-primary font-bold text-lg mb-2 block">05. Inteligencia Artificial</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">Agentes Inteligentes</h3>
+                                <p class="text-gray-400">Desplegamos asistentes virtuales que interpretan datos complejos y responden consultas de gerencia en lenguaje natural, 24/7.</p>
+                            </div>
+                            <div class="w-full md:w-1/2 pl-12 md:pl-0">
+                                <div class="glass p-4 rounded-xl border-gray-800">
+                                    <div class="flex gap-3 mb-3">
+                                        <div class="w-6 h-6 rounded-full bg-gray-700 flex-shrink-0"></div>
+                                        <div class="bg-gray-800 p-2 rounded-lg text-xs text-gray-300 w-3/4">¿Cuál fue el producto más rentable hoy?</div>
+                                    </div>
+                                    <div class="flex gap-3 flex-row-reverse">
+                                        <div class="w-6 h-6 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-[10px] text-white">IA</div>
+                                        <div class="bg-primary/20 border border-primary/30 p-2 rounded-lg text-xs text-white w-3/4 text-right">
+                                            El crédito PyME generó un +12% de rentabilidad respecto al promedio.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 6 -->
+                        <div class="story-step relative flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16">
+                            <div class="story-dot"></div>
+                            <div class="w-full md:w-1/2 pl-12 md:pl-0">
+                                <span class="text-primary font-bold text-lg mb-2 block">06. Ejecución</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">Automatización de Decisiones</h3>
+                                <p class="text-gray-400">Sistemas que no solo informan, sino que actúan: bloqueos preventivos, ofertas personalizadas automáticas y alertas push a asesores.</p>
+                            </div>
+                            <div class="w-full md:w-1/2 md:text-right pl-12 md:pl-0">
+                                <div class="glass p-6 rounded-xl border-primary/40 shadow-[0_0_30px_rgba(200,16,46,0.2)]">
+                                    <div class="flex items-center justify-center gap-3 text-green-400">
+                                        <i data-lucide="check-circle" class="w-6 h-6"></i>
+                                        <span class="font-bold">Ecosistema Optimizado</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Servicios Principales -->
+        <section id="servicios" class="py-24 bg-[#0a0a0a]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-primary font-semibold tracking-wider uppercase text-sm mb-2 block">Capacidades</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Nuestros Servicios Core</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Card -->
+                    <div class="glass p-8 rounded-2xl card-hover-effect reveal">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Business Intelligence</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Dashboards ejecutivos e interactivos para monitorizar KPIs en tiempo real, consolidando fuentes heterogéneas.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="glass p-8 rounded-2xl card-hover-effect reveal" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="brain" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Modelos Predictivos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Algoritmos de Machine Learning para anticipar comportamientos: riesgo crediticio, churn y propensión de compra.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="glass p-8 rounded-2xl card-hover-effect reveal" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="messages-square" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Agentes IA Conversacionales</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Asistentes virtuales entrenados con sus datos empresariales para resolver consultas complejas al instante.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="glass p-8 rounded-2xl card-hover-effect reveal">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="bell-ring" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Sistemas de Alertas</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Detección de anomalías y notificaciones proactivas sobre patrones inusuales en operaciones o pagos.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="glass p-8 rounded-2xl card-hover-effect reveal" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Segmentación Avanzada</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Clustering de clientes/socios basado en IA para campañas hiper-personalizadas y gestión de cartera.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="glass p-8 rounded-2xl card-hover-effect reveal" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Automatización RPA</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Eliminación de tareas operativas manuales y generación automática de reportes regulatorios y gerenciales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 & 6. Soluciones (Financieras & Comerciales) -->
+        <section id="soluciones" class="py-24 border-t border-white/5 bg-[#0f0f0f]">
+            <div class="container mx-auto px-6">
+                
+                <!-- Financiero -->
+                <div class="mb-20">
+                    <div class="flex items-center gap-4 mb-10 reveal-left">
+                        <div class="h-[1px] w-12 bg-primary"></div>
+                        <h2 class="text-3xl font-bold text-white">Sector Financiero & Cooperativo</h2>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="p-6 border border-gray-800 rounded-xl hover:border-primary/50 transition-colors bg-[#141414] reveal">
+                            <i data-lucide="shield-alert" class="text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-white mb-2">Predicción de Morosidad</h4>
+                            <p class="text-gray-400 text-sm">Modelos que detectan la probabilidad de impago antes de que ocurra.</p>
+                        </div>
+                        <div class="p-6 border border-gray-800 rounded-xl hover:border-primary/50 transition-colors bg-[#141414] reveal" style="transition-delay: 100ms;">
+                            <i data-lucide="line-chart" class="text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-white mb-2">Scoring de Riesgo</h4>
+                            <p class="text-gray-400 text-sm">Calificación crediticia automatizada y ajustada dinámicamente.</p>
+                        </div>
+                        <div class="p-6 border border-gray-800 rounded-xl hover:border-primary/50 transition-colors bg-[#141414] reveal" style="transition-delay: 200ms;">
+                            <i data-lucide="pie-chart" class="text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-white mb-2">Análisis de Cartera</h4>
+                            <p class="text-gray-400 text-sm">Visión 360° de la salud de colocaciones y captaciones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comercial -->
+                <div>
+                    <div class="flex items-center justify-end gap-4 mb-10 reveal-right">
+                        <h2 class="text-3xl font-bold text-white">Sector Comercial & Retail</h2>
+                        <div class="h-[1px] w-12 bg-primary"></div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="p-6 border border-gray-800 rounded-xl hover:border-primary/50 transition-colors bg-[#141414] reveal">
+                            <i data-lucide="shopping-cart" class="text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-white mb-2">Pronóstico de Ventas</h4>
+                            <p class="text-gray-400 text-sm">Predicción de demanda para optimización de stock y promociones.</p>
+                        </div>
+                        <div class="p-6 border border-gray-800 rounded-xl hover:border-primary/50 transition-colors bg-[#141414] reveal" style="transition-delay: 100ms;">
+                            <i data-lucide="package-search" class="text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-white mb-2">Control de Inventarios</h4>
+                            <p class="text-gray-400 text-sm">Prevención de quiebres de stock mediante alertas inteligentes.</p>
+                        </div>
+                        <div class="p-6 border border-gray-800 rounded-xl hover:border-primary/50 transition-colors bg-[#141414] reveal" style="transition-delay: 200ms;">
+                            <i data-lucide="target" class="text-primary mb-4"></i>
+                            <h4 class="text-lg font-bold text-white mb-2">Patrones de Compra</h4>
+                            <p class="text-gray-400 text-sm">Detección de productos afines para cross-selling y up-selling.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. Metrics Section -->
+        <section id="metricas" class="py-20 relative bg-gradient-primary overflow-hidden">
+            <!-- Overlay texture -->
+            <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=%2220%22 height=%2220%22 viewBox=%220 0 20 20%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%221%22 fill-rule=%22evenodd%22%3E%3Ccircle cx=%223%22 cy=%223%22 r=%223%22/%3E%3Ccircle cx=%2213%22 cy=%2213%22 r=%223%22/%3E%3C/g%3E%3C/svg%3E');"></div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/20">
+                    <div class="px-4">
+                        <div class="text-4xl md:text-5xl font-bold text-white mb-2 metric-number" data-target="35" data-prefix="+" data-suffix="%">0</div>
+                        <p class="text-white/80 text-sm font-medium">Velocidad de análisis</p>
+                    </div>
+                    <div class="px-4">
+                        <div class="text-4xl md:text-5xl font-bold text-white mb-2 metric-number" data-target="25" data-prefix="-" data-suffix="%">0</div>
+                        <p class="text-white/80 text-sm font-medium">Reportes manuales</p>
+                    </div>
+                    <div class="px-4">
+                        <div class="text-4xl md:text-5xl font-bold text-white mb-2 metric-number" data-target="40" data-prefix="+" data-suffix="%">0</div>
+                        <p class="text-white/80 text-sm font-medium">Precisión en alertas</p>
+                    </div>
+                    <div class="px-4">
+                        <div class="text-4xl md:text-5xl font-bold text-white mb-2 metric-number" data-target="24" data-suffix="/7">0</div>
+                        <p class="text-white/80 text-sm font-medium">Agentes disponibles</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Methodology Section -->
+        <section id="metodologia" class="py-24 bg-dark">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Metodología de Implementación</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Un enfoque estructurado y ágil para garantizar el éxito de su transformación analítica.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-center gap-6 md:gap-4 lg:gap-8 max-w-5xl mx-auto reveal-up">
+                    <!-- Step -->
+                    <div class="flex-1 text-center group">
+                        <div class="w-16 h-16 mx-auto bg-[#1a1a1a] rounded-2xl flex items-center justify-center mb-4 border border-gray-800 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
+                            <span class="text-primary font-bold text-xl">1</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Levantamiento</h4>
+                        <p class="text-xs text-gray-500">Definición de KPIs y fuentes</p>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center justify-center text-gray-700 w-8">
+                        <i data-lucide="chevron-right"></i>
+                    </div>
+
+                    <!-- Step -->
+                    <div class="flex-1 text-center group">
+                        <div class="w-16 h-16 mx-auto bg-[#1a1a1a] rounded-2xl flex items-center justify-center mb-4 border border-gray-800 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
+                            <span class="text-primary font-bold text-xl">2</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Modelado</h4>
+                        <p class="text-xs text-gray-500">Limpieza y Data Warehouse</p>
+                    </div>
+
+                    <div class="hidden md:flex items-center justify-center text-gray-700 w-8">
+                        <i data-lucide="chevron-right"></i>
+                    </div>
+
+                    <!-- Step -->
+                    <div class="flex-1 text-center group">
+                        <div class="w-16 h-16 mx-auto bg-[#1a1a1a] rounded-2xl flex items-center justify-center mb-4 border border-gray-800 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
+                            <span class="text-primary font-bold text-xl">3</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Despliegue</h4>
+                        <p class="text-xs text-gray-500">Dashboards y Agentes IA</p>
+                    </div>
+
+                    <div class="hidden md:flex items-center justify-center text-gray-700 w-8">
+                        <i data-lucide="chevron-right"></i>
+                    </div>
+
+                    <!-- Step -->
+                    <div class="flex-1 text-center group">
+                        <div class="w-16 h-16 mx-auto bg-[#1a1a1a] rounded-2xl flex items-center justify-center mb-4 border border-gray-800 group-hover:border-primary group-hover:bg-primary/10 transition-colors">
+                            <span class="text-primary font-bold text-xl">4</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Adopción</h4>
+                        <p class="text-xs text-gray-500">Capacitación y soporte</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Final CTA -->
+        <section id="contacto" class="py-24 bg-[#0a0a0a] relative border-t border-white/5">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="glass max-w-5xl mx-auto rounded-3xl p-10 md:p-16 border-primary/20 bg-[#111] reveal">
+                    <div class="grid md:grid-cols-5 gap-10 items-center">
+                        <div class="md:col-span-3 text-left">
+                            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Transforme sus datos en <span class="text-primary">decisiones inteligentes</span></h2>
+                            <p class="text-gray-400 text-lg mb-8">
+                                Agende una sesión estratégica sin costo. Analizaremos su infraestructura actual y le mostraremos cómo la IA puede optimizar su operación comercial o financiera.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="https://wa.me/593995026499" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#128C7E] inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:shadow-[0_0_30px_rgba(37,211,102,0.6)] hover:-translate-y-1">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                                    099 502 6499
+                                </a>
+                                <a href="mailto:javgue1980@hotmail.com" class="bg-gray-800 hover:bg-gray-700 inline-flex items-center justify-center gap-2 text-white px-8 py-4 rounded-full font-bold transition-all border border-gray-700 hover:-translate-y-1">
+                                    <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                                    javgue1980@hotmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2 flex justify-center">
+                            <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-dark shadow-[0_0_50px_rgba(200,16,46,0.3)] bg-[#111]">
+                                <img src="imagen.jpeg" alt="Contacto" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Glow background -->
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/10 blur-[100px] pointer-events-none"></div>
+        </section>
+
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="bg-[#050505] border-t border-gray-900 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 rounded bg-primary flex items-center justify-center text-white font-bold">
+                            <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-bold text-lg text-white">Data<span class="text-primary">Intel</span></span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6">
+                        Agentes de Machine Learning y Analítica Avanzada para entidades financieras y comerciales.
+                    </p>
+                    <!-- Social placeholders -->
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Servicios</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Business Intelligence</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Modelos Predictivos</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Agentes Inteligentes</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Data Warehousing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Sectores</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Bancos e Instituciones</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Cooperativas</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Fintechs</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Retail & Comercial</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Oficinas Centrales</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> <a href="https://wa.me/593995026499" class="hover:text-primary transition-colors">099 502 6499</a></li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> contacto@dataintel.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600">
+                <p>&copy; 2026 Data Intelligence & ML Agents. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                    <a href="#" class="hover:text-white transition-colors">Términos legales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
